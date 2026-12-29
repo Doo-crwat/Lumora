@@ -1,36 +1,40 @@
-# LUMORA
+# NEXUS STREAM for Nuvio
 
-**A cinematic home for your media sources.**
+NEXUS STREAM is a small Nuvio provider for directly hosted, openly licensed films. The main LUMORA branch is not changed; this project lives on the separate nexus-stream branch.
 
-LUMORA is an Android-first streaming aggregator shell. It separates catalogue metadata from playback providers and uses a modular source-adapter architecture.
+## Install in Nuvio
 
-## Current foundation
+Add this repository URL under Settings > Plugins:
 
-- Premium dark, champagne-accented interface
-- Source registry model with enable/disable and health state
-- Unified search result model and deduplication
-- Playback routing contract: native direct stream, embedded website, or unsupported
-- Provider boundaries for Stremio-compatible add-ons, AIOStreams-compatible services, Nuvio-compatible integrations, custom website adapters, and personal media servers
+https://raw.githubusercontent.com/Doo-crwat/Lumora/refs/heads/nexus-stream
 
-## Important playback boundary
+If your app asks for a manifest file rather than a repository root, use:
 
-A website is not automatically a playable stream. LUMORA can play authorized direct media URLs natively when the server provides a compatible format. Sites requiring their own JavaScript player, login/session, DRM, or protected playback may need an embedded WebView or may not be compatible. LUMORA does not bypass DRM, paywalls, authentication, or access controls.
+https://raw.githubusercontent.com/Doo-crwat/Lumora/nexus-stream/manifest.json
 
-## Development
+## Current catalogue
 
-This repository starts with the app foundation and provider contracts. The Android native player integration and provider-specific protocol adapters are subsequent implementation steps.
+- Big Buck Bunny (2008), TMDB 10378, 720p MP4
+- Sintel (2010), TMDB 45745, low-bitrate MP4
+- Elephants Dream (2006), TMDB 9761, low-bitrate MP4
+- Tears of Steel (2012), TMDB 133701, 1080p WebM
 
-Planned stack:
-- React Native + TypeScript
-- Android Media3 / ExoPlayer native playback module
-- TMDB for catalogue metadata (user-configured API key)
-- Local source configuration first; optional backend later
+The provider exports getStreams(tmdbId, mediaType, season, episode) and returns standard Nuvio stream objects. It supports movies only. Unknown IDs and TV requests return an empty list.
 
-## Setup
+## Source licensing
 
-```bash
-npm install
-npx expo start
-```
+See NEXUS-STREAM-SOURCES.md for source URLs, attribution, and the Creative Commons license attached to each film.
 
-This initial commit is a UI and architecture foundation, not a finished streaming application.
+## Compatibility note
+
+This branch uses the community Nuvio provider-plugin format with a scrapers manifest. Nuvio's newer official Addon protocol is a different integration format. Use this branch only if your installed app's Plugins screen accepts provider repositories in this format.
+
+## Tests
+
+Run:
+
+node tests/test-nexus-provider.js
+
+## Scope
+
+Only directly hosted openly licensed media is included. This provider does not scrape unauthorized streaming sites, extract protected player URLs, bypass DRM, or circumvent authentication or access controls.
