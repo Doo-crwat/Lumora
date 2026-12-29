@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "LUMORA",
+    "slug": "lumora",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "app.lumora.mobile",
+      "adaptiveIcon": {
+        "backgroundColor": "#090A0D"
+      }
+    }
+  }
+}
