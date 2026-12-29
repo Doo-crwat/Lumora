@@ -1,0 +1,17 @@
+{
+  "name": "NEXUS STREAM",
+  "version": "0.1.0",
+  "scrapers": [
+    {
+      "id": "nexus-stream",
+      "name": "NEXUS STREAM",
+      "description": "Openly licensed movies from Blender Open Movie projects and Internet Archive.",
+      "version": "0.1.0",
+      "author": "NEXUS STREAM",
+      "supportedTypes": ["movie"],
+      "filename": "providers/nexus-stream.js",
+      "enabled": true,
+      "contentLanguage": ["en"]
+    }
+  ]
+}
